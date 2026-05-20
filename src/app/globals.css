@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* تعریف رنگ‌های اختصاصی پنل ادمین */
+  --color-admin-bg: #eef2f7;
+  --color-admin-accent: #6366f1;
+
+  /* تعریف سایه‌های نئومورفیک در نسخه ۴ */
+  --shadow-nm-flat: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+  --shadow-nm-inset: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
+  
+  /* تعریف شعاع گوشه‌ها */
+  --radius-3xl: 2rem;
+  --radius-4xl: 2.5rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, Tahoma,
+      sans-serif;
+  }
+
+  body {
+    @apply bg-admin-bg text-slate-800;
+    /* بهینه‌سازی برای اپلیکیشن موبایل (کافه‌بازار) */
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; /* برای حس بهتر اپلیکیشن، متن‌ها در منوها انتخاب نشوند */
+  }
+}
+
+/* ساخت Utility Class‌های سفارشی */
+@utility nm-card {
+  background-color: #eef2f7;
+  box-shadow: var(--shadow-nm-flat);
+  border-radius: var(--radius-3xl);
+  transition: all 0.3s ease;
+}
+
+@utility nm-btn-press {
+  &:active {
+    box-shadow: var(--shadow-nm-inset);
+    transform: scale(0.95);
+  }
+}
+
+@utility nm-inset {
+  box-shadow: var(--shadow-nm-inset);
+}
+
+@keyframes nm-connection-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+@utility nm-connection-dot {
+  animation: nm-connection-pulse 1.4s ease-in-out infinite;
+}
+
+@layer base {
+  /* مخفی کردن اسکرول‌بار برای مرورگرهای Chrome, Safari و Opera */
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* مخفی کردن اسکرول‌بار برای IE, Edge و Firefox (شامل نواحی overflow داخلی) */
+  * {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
